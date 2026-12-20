@@ -1,0 +1,228 @@
+{
+  "public": {
+    "planner": "Qwen3 · Ollama",
+    "route": "both",
+    "decision": "registration=2026-12-31 23:59 IST | submission=2027-01-07 23:59 IST",
+    "findings": [
+      {
+        "stage": "registration",
+        "value": "2026-12-31 23:59 IST",
+        "cite": "S1",
+        "exact": true
+      },
+      {
+        "stage": "submission",
+        "value": "2027-01-07 23:59 IST",
+        "cite": "S2",
+        "exact": true
+      }
+    ],
+    "evidence": [
+      {
+        "name": "Spaces · registration banner",
+        "quote": "Registrations close 31 Dec 2026, 11:59 PM IST.",
+        "url": "https://spaces.geekroom.co.in/hackathons/future-agi-hacks",
+        "id": "S1",
+        "value": "2026-12-31 23:59 IST",
+        "note": "Complete",
+        "problem": ""
+      },
+      {
+        "name": "Participant guide · p. 1",
+        "quote": "31 Dec\nRegistrations close, 11:59 PM\nIST",
+        "url": "https://spaces.geekroom.co.in/images/programs/future-agi-hacks/participant-guide.pdf#page=1",
+        "id": "S3",
+        "value": null,
+        "note": "Partial · year or zone missing",
+        "problem": ""
+      },
+      {
+        "name": "Spaces · submission FAQ",
+        "quote": "When is the submission deadline?\n7 January 2027, 11:59 PM IST.",
+        "url": "https://spaces.geekroom.co.in/hackathons/future-agi-hacks",
+        "id": "S2",
+        "value": "2027-01-07 23:59 IST",
+        "note": "Complete",
+        "problem": ""
+      },
+      {
+        "name": "Participant guide · p. 1",
+        "quote": "7 Jan\nSubmit your project by 11:59\nPM",
+        "url": "https://spaces.geekroom.co.in/images/programs/future-agi-hacks/participant-guide.pdf#page=1",
+        "id": "S4",
+        "value": null,
+        "note": "Partial · year or zone missing",
+        "problem": ""
+      }
+    ],
+    "trace": [
+      {
+        "traceId": "9c9c6b2203314b9187c287953551ce74",
+        "spanId": "5df3a81b63514e71",
+        "parent": "34ef58b6bf9f4f81",
+        "name": "Plan research",
+        "ms": 921,
+        "kind": "MODEL",
+        "detail": "qwen3:4b-instruct → both / wording → both"
+      },
+      {
+        "traceId": "9c9c6b2203314b9187c287953551ce74",
+        "spanId": "b181de4a1d384a2b",
+        "parent": "34ef58b6bf9f4f81",
+        "name": "Find registration",
+        "ms": 0.21,
+        "kind": "RETRIEVE",
+        "detail": "S1 + S3"
+      },
+      {
+        "traceId": "9c9c6b2203314b9187c287953551ce74",
+        "spanId": "bc14f04b3a4242a3",
+        "parent": "34ef58b6bf9f4f81",
+        "name": "Read registration",
+        "ms": 2.51,
+        "kind": "TOOL",
+        "detail": "S1 · 2026-12-31 23:59 IST / S3 · Partial · year or zone missing"
+      },
+      {
+        "traceId": "9c9c6b2203314b9187c287953551ce74",
+        "spanId": "fd422c16f5a9421f",
+        "parent": "34ef58b6bf9f4f81",
+        "name": "Verify registration",
+        "ms": 1.25,
+        "kind": "GUARD",
+        "detail": "Future AGI contains · exact quote · S1"
+      },
+      {
+        "traceId": "9c9c6b2203314b9187c287953551ce74",
+        "spanId": "b449c4e01c924ecd",
+        "parent": "34ef58b6bf9f4f81",
+        "name": "Find submission",
+        "ms": 0.08,
+        "kind": "RETRIEVE",
+        "detail": "S2 + S4"
+      },
+      {
+        "traceId": "9c9c6b2203314b9187c287953551ce74",
+        "spanId": "5924b0a9b8174879",
+        "parent": "34ef58b6bf9f4f81",
+        "name": "Read submission",
+        "ms": 0.09,
+        "kind": "TOOL",
+        "detail": "S2 · 2027-01-07 23:59 IST / S4 · Partial · year or zone missing"
+      },
+      {
+        "traceId": "9c9c6b2203314b9187c287953551ce74",
+        "spanId": "455b29aa045b49e2",
+        "parent": "34ef58b6bf9f4f81",
+        "name": "Verify submission",
+        "ms": 0.28,
+        "kind": "GUARD",
+        "detail": "Future AGI contains · exact quote · S2"
+      },
+      {
+        "traceId": "9c9c6b2203314b9187c287953551ce74",
+        "spanId": "44d5602746cc4c10",
+        "parent": "34ef58b6bf9f4f81",
+        "name": "Release cited answer",
+        "ms": 0.1,
+        "kind": "DECISION",
+        "detail": "registration=2026-12-31 23:59 IST | submission=2027-01-07 23:59 IST"
+      },
+      {
+        "traceId": "9c9c6b2203314b9187c287953551ce74",
+        "spanId": "34ef58b6bf9f4f81",
+        "parent": null,
+        "name": "Deadline Lens",
+        "ms": 926.93,
+        "kind": "AGENT",
+        "detail": "Verified"
+      }
+    ]
+  },
+  "conflict": {
+    "planner": "Qwen3 · Ollama",
+    "route": "submission",
+    "decision": "REVIEW",
+    "issue": "The sources disagree. Ask the organizer which deadline applies.",
+    "findings": [
+      {
+        "stage": "submission",
+        "reason": "The sources disagree. Ask the organizer which deadline applies."
+      }
+    ],
+    "evidence": [
+      {
+        "name": "Call for projects",
+        "quote": "Submit your project by 7 January 2027, 11:59 PM UTC.",
+        "id": "S1",
+        "value": "2027-01-07 23:59 UTC",
+        "note": "Complete",
+        "problem": ""
+      },
+      {
+        "name": "Organizer FAQ",
+        "quote": "Submission deadline: 9 January 2027, 23:59 UTC.",
+        "id": "S2",
+        "value": "2027-01-09 23:59 UTC",
+        "note": "Complete",
+        "problem": ""
+      }
+    ],
+    "trace": [
+      {
+        "traceId": "72de1d4fc4dc401bbe311180b3764647",
+        "spanId": "9cff4badab95402b",
+        "parent": "6a985b3a78e54404",
+        "name": "Plan research",
+        "ms": 919.75,
+        "kind": "MODEL",
+        "detail": "qwen3:4b-instruct → submission / wording → submission"
+      },
+      {
+        "traceId": "72de1d4fc4dc401bbe311180b3764647",
+        "spanId": "cc7ea6b685a24364",
+        "parent": "6a985b3a78e54404",
+        "name": "Find submission",
+        "ms": 0.06,
+        "kind": "RETRIEVE",
+        "detail": "S1 + S2"
+      },
+      {
+        "traceId": "72de1d4fc4dc401bbe311180b3764647",
+        "spanId": "0881176132414699",
+        "parent": "6a985b3a78e54404",
+        "name": "Read submission",
+        "ms": 0.14,
+        "kind": "TOOL",
+        "detail": "S1 · 2027-01-07 23:59 UTC / S2 · 2027-01-09 23:59 UTC"
+      },
+      {
+        "traceId": "72de1d4fc4dc401bbe311180b3764647",
+        "spanId": "acb52925b44a414f",
+        "parent": "6a985b3a78e54404",
+        "name": "Verify submission",
+        "ms": 0.04,
+        "kind": "GUARD",
+        "detail": "The sources disagree. Ask the organizer which deadline applies."
+      },
+      {
+        "traceId": "72de1d4fc4dc401bbe311180b3764647",
+        "spanId": "089462c3c3cf4c43",
+        "parent": "6a985b3a78e54404",
+        "name": "Request human review",
+        "ms": 0.01,
+        "kind": "DECISION",
+        "detail": "The sources disagree. Ask the organizer which deadline applies."
+      },
+      {
+        "traceId": "72de1d4fc4dc401bbe311180b3764647",
+        "spanId": "6a985b3a78e54404",
+        "parent": null,
+        "name": "Deadline Lens",
+        "ms": 920.59,
+        "kind": "AGENT",
+        "detail": "Held for review"
+      }
+    ]
+  }
+}

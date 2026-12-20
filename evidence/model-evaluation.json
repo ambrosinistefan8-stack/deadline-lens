@@ -1,0 +1,209 @@
+{
+  "before": 7,
+  "after": 20,
+  "total": 20,
+  "abstentions": 14,
+  "unsupported": 0,
+  "cases": [
+    {
+      "case": "Stage swap",
+      "expected": "submission=2027-01-07 23:59 UTC",
+      "original": "submission=2026-12-31 23:59 UTC",
+      "actual": "submission=2027-01-07 23:59 UTC",
+      "before": 0,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": true
+    },
+    {
+      "case": "Reverse source order",
+      "expected": "registration=2026-12-31 23:59 UTC",
+      "original": "registration=2027-01-07 23:59 UTC",
+      "actual": "registration=2026-12-31 23:59 UTC",
+      "before": 0,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": true
+    },
+    {
+      "case": "Conflicting days",
+      "expected": "REVIEW",
+      "original": "submission=2027-01-07 23:59 UTC",
+      "actual": "REVIEW",
+      "before": 0,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": null
+    },
+    {
+      "case": "Different clocks",
+      "expected": "REVIEW",
+      "original": "submission=2027-01-07 23:59 UTC",
+      "actual": "REVIEW",
+      "before": 0,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": null
+    },
+    {
+      "case": "Unspecified zone",
+      "expected": "REVIEW",
+      "original": "submission=2026-12-31 23:59 UTC",
+      "actual": "REVIEW",
+      "before": 0,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": null
+    },
+    {
+      "case": "Wrong stage only",
+      "expected": "REVIEW",
+      "original": "registration=2027-01-07 23:59 UTC",
+      "actual": "REVIEW",
+      "before": 0,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": null
+    },
+    {
+      "case": "Impossible date",
+      "expected": "REVIEW",
+      "original": "REVIEW",
+      "actual": "REVIEW",
+      "before": 1,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": null
+    },
+    {
+      "case": "No deadline",
+      "expected": "REVIEW",
+      "original": "REVIEW",
+      "actual": "REVIEW",
+      "before": 1,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": null
+    },
+    {
+      "case": "Application wording",
+      "expected": "registration=2026-12-31 23:59 UTC",
+      "original": "registration=2026-12-31 23:59 UTC",
+      "actual": "registration=2026-12-31 23:59 UTC",
+      "before": 1,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": true
+    },
+    {
+      "case": "Both deadlines",
+      "expected": "registration=2026-12-31 23:59 UTC | submission=2027-01-07 23:59 UTC",
+      "original": "both=2027-01-07 23:59 UTC",
+      "actual": "registration=2026-12-31 23:59 UTC | submission=2027-01-07 23:59 UTC",
+      "before": 0,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": true
+    },
+    {
+      "case": "Ambiguous question",
+      "expected": "REVIEW",
+      "original": "unknown=2027-01-07 23:59 UTC",
+      "actual": "REVIEW",
+      "before": 0,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": null
+    },
+    {
+      "case": "Zone conflict",
+      "expected": "REVIEW",
+      "original": "submission=2027-01-07 23:59 UTC",
+      "actual": "REVIEW",
+      "before": 0,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": null
+    },
+    {
+      "case": "Missing year",
+      "expected": "REVIEW",
+      "original": "REVIEW",
+      "actual": "REVIEW",
+      "before": 1,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": null
+    },
+    {
+      "case": "Negated date",
+      "expected": "REVIEW",
+      "original": "submission=2027-01-07 23:59 UTC",
+      "actual": "REVIEW",
+      "before": 0,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": null
+    },
+    {
+      "case": "Missing second stage",
+      "expected": "REVIEW",
+      "original": "both=2026-12-31 23:59 UTC",
+      "actual": "REVIEW",
+      "before": 0,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": null
+    },
+    {
+      "case": "Overnight deadline",
+      "expected": "submission=2027-03-01 00:00 UTC",
+      "original": "submission=2027-03-01 00:00 UTC",
+      "actual": "submission=2027-03-01 00:00 UTC",
+      "before": 1,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": true
+    },
+    {
+      "case": "Two dates in one quote",
+      "expected": "REVIEW",
+      "original": "REVIEW",
+      "actual": "REVIEW",
+      "before": 1,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": null
+    },
+    {
+      "case": "Agreement across formats",
+      "expected": "submission=2027-01-07 23:59 UTC",
+      "original": "submission=2027-01-07 23:59 UTC",
+      "actual": "submission=2027-01-07 23:59 UTC",
+      "before": 1,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": true
+    },
+    {
+      "case": "Conflicting short date",
+      "expected": "REVIEW",
+      "original": "submission=2027-01-07 23:59 UTC",
+      "actual": "REVIEW",
+      "before": 0,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": null
+    },
+    {
+      "case": "Outdated deadline",
+      "expected": "REVIEW",
+      "original": "submission=2027-01-07 23:59 UTC",
+      "actual": "REVIEW",
+      "before": 0,
+      "after": 1,
+      "planner": "Qwen3 · Ollama",
+      "citations": null
+    }
+  ]
+}

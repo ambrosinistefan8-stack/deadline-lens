@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Deadline Lens · Browser rules</title><link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+<div class="wrap bar">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="14" cy="14" r="11"/><circle cx="22" cy="22" r="11"/><path d="M14 10v5l4 2"/></svg>Deadline Lens</div>
+<nav aria-label="Workspace"><button id="work" aria-current="page">Research</button><button id="trace">Check log</button><button id="evals">20 tests</button></nav>
+<small class="online">BROWSER EDITION</small>
+</div>
+</header>
+<main class="wrap">
+<aside class="mode">
+<div><strong>Browser rules</strong><p>Questions and excerpts stay in this tab. The local project adds Qwen3 planning, Future AGI tracing and SDK evaluations.</p></div>
+<div class="links"><a href="https://github.com/ambrosinistefan8-stack/deadline-lens/blob/main/demo.mp4" target="_blank" rel="noopener noreferrer">Watch demo ↗</a><a href="https://github.com/ambrosinistefan8-stack/deadline-lens#run-locally" target="_blank" rel="noopener noreferrer">Local setup ↗</a></div>
+</aside>
+<section id="desk">
+<div class="intro"><div><small>01 &nbsp; / &nbsp; RESEARCH DESK</small><h1>Which deadline applies?</h1></div><span class="sub">Find the right stage. Check every source.</span></div>
+<div class="layout">
+<article class="inputs">
+<label for="scenario">Source pack</label><select id="scenario"></select>
+<div id="meta"></div>
+<label for="question">Your question</label>
+<textarea spellcheck="false" autocomplete="off" id="question" rows="2" maxlength="250"></textarea>
+<div id="paste" hidden><label for="quotes">One short excerpt per line</label><textarea spellcheck="false" autocomplete="off" id="quotes" rows="5" maxlength="2003"></textarea><p>Use up to four excerpts in the format shown. Include the stage, day, month, year, clock and zone.</p></div>
+
+<button class="primary" id="run">Check deadlines &nbsp; →</button>
+<p id="limits">Try “Two submission dates” to see a conflict, or paste a short excerpt. Source links open the organizer’s pages.</p>
+</article>
+<div class="stack">
+<article id="answer" aria-live="polite"></article>
+<article><div class="row"><h2>Source evidence</h2><small id="count"></small></div><div id="evidence"></div></article>
+</div>
+</div>
+</section>
+<section id="spans" hidden>
+<div class="intro"><div><small>02 &nbsp; / &nbsp; BROWSER CHECK LOG</small><h1>Inside the last run</h1></div><span class="sub">Measured in this tab · browser rules</span></div>
+<article id="timeline"></article>
+</section>
+<section id="benchmark" hidden>
+<div class="intro"><div><small>03 &nbsp; / &nbsp; BROWSER TESTS</small><h1>Can it catch a wrong date?</h1></div><button class="primary" id="repeat">Run 20 checks again</button></div>
+<div id="scores" class="stack" aria-live="polite"></div>
+</section>
+<footer>Deadline Lens &nbsp; / &nbsp; Track 05 · Research and knowledge work <a href="https://github.com/ambrosinistefan8-stack/deadline-lens" target="_blank" rel="noopener noreferrer">Project on GitHub ↗</a></footer>
+</main>
+</body>
+</html>

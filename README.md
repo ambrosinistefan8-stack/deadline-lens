@@ -1,5 +1,17 @@
 # Deadline Lens
 
+## Local follow-up · 24 December 2026
+
+Download [offline.html](offline.html) and open it in a browser to try the revised rules in a single file. Select **Anmeldung und Abgabe · Deutsch** and **A correction without a stage** in turn. The second case should stay on hold. The browser runs rules only and leaves the original 20-case exercise intact.
+
+The [additional test set](boundary.mjs) covers 18 synthetic examples including German labels and month names, explicit zones, conflicting amendments and withdrawal notices. The rules agreed with 5 of 18 expected outcomes at commit `d0b1195` and 18 of 18 here. Ten cases call for human review. Wrong releases fell from five to zero in this small set, which was written specifically for known weaknesses. These scores do not establish performance on unrelated notices.
+
+[Case-by-case results](evidence/boundary-report.json) · [Seven-column test file](evidence/synthetic-boundaries.csv) · [Earlier decisions](evidence/boundary-prior.json)
+
+After installing the dependencies below, run `npm test`, `node evaluate-boundaries.mjs`, `node build-pages.mjs --check` and `node verify-pages.mjs`. The new evaluation uses Future AGI's local exact-match metric. Run `node offline.mjs` to rebuild the single-file edition from the static files in docs. The video, screenshots, Qwen3 scores and original evidence below describe the earlier submission. No model was rerun for this follow-up.
+
+## Original entry
+
 **Future AGI Hacks · Track 05 · Research and knowledge work**
 
 [Try the browser rules](https://ambrosinistefan8-stack.github.io/deadline-lens/) · [Watch the captioned demo](demo.mp4) · [Inspect traces](evidence/traces.json) · [See evaluation scores](evidence/model-evaluation.json)
@@ -40,7 +52,7 @@ Submit by 15 April 2027, 18:00 UTC.
 
 - **Plan.** A local Qwen3 call chooses registration, submission, both or unknown using a constrained JSON response. Only the question goes to Ollama. The requested tools must agree with explicit wording. A disagreement becomes a hold. Source text never becomes a model instruction.
 - **Retrieve.** The planner runs one lookup per requested stage over the selected source pack. Each excerpt retains its identifier and location. Ambiguous date-bearing material triggers review.
-- **Check.** The reader accepts a narrow set of English deadline phrases. The verifier requires a real calendar day, year, clock and zone in one excerpt. Every overlapping field in other relevant excerpts must agree. It checks each candidate quote against the original and reparses the original before releasing a date.
+- **Check.** The reader accepts a narrow set of English and German deadline phrases. The verifier requires a real calendar day, year, clock and zone in one excerpt. Every overlapping field in other relevant excerpts must agree. It checks each candidate quote against the original and reparses the original before releasing a date.
 - **Decide.** The response is assembled from the checked fields. A failed stage blocks the combined answer. The browser retains the latest trace in memory and supports a fresh check following human review.
 
 ## Future AGI instrumentation
@@ -65,7 +77,7 @@ The last command requires the local model and returns a nonzero exit code if any
 | Stage-aware agent with rules | 20 / 20 | 14 | 0 |
 | Stage-aware agent with local Qwen3 | 20 / 20 | 14 | 0 |
 
-The [model run](evidence/model-evaluation.json) and [20 hand-labeled synthetic examples](cases.mjs) are inspectable. These are small regression checks, with six release cases and fourteen required holds. They do not estimate accuracy on unseen events. The 30 automated tests also check invalid dates, tampered citations, concurrent traces, ambiguous extensions and planner failure.
+The [recorded model run](evidence/model-evaluation.json) and [20 hand-labeled synthetic examples](cases.mjs) are inspectable. These are small regression checks, with six release cases and fourteen required holds. They do not estimate accuracy on unseen events. The original 30 automated tests also check invalid dates, tampered citations, concurrent traces, ambiguous extensions and planner failure. With the 18 new cases, the local test runner now executes 48 tests.
 
 **A failure that changed the design.** In the first case, taking the first complete date assigned a 31 December registration cutoff to a project due on 7 January. The corrected agent retrieves by stage before reading any clock. Another live test showed the model initially choosing just registration for a two-stage question. We clarified the routing prompt and kept an independent wording check that blocks disagreement.
 
@@ -81,11 +93,11 @@ node build-pages.mjs --check
 node verify-pages.mjs
 ```
 
-The builder uses only Node.js built-ins. It extracts the shared rules and workflow from the local source and copies the public examples and interface with browser labels. The verification script requires the local npm dependencies. It checks the four example packs and all twenty synthetic decisions against the local rules run, including evidence and review reasons, then compares the browser scores with the Future AGI SDK scores. Serve `docs/` as a static site over HTTP or HTTPS so the relative JavaScript modules load.
+The builder uses only Node.js built-ins. It extracts the shared rules and workflow from the local source and copies the public examples and interface with browser labels. The verification script requires the local npm dependencies. It checks the six example packs and all twenty original synthetic decisions against the local rules run, including evidence and review reasons, then compares the browser scores with the Future AGI SDK scores. The additional 18 cases check browser parity in [a separate test](tests/boundary.test.mjs). Serve `docs/` as a static site over HTTP or HTTPS so the relative JavaScript modules load.
 
 ## Boundaries and data
 
-The public pack consists of short, manually captured excerpts dated 20 December 2026. No web crawler refreshes them. Follow the links before acting. Custom excerpts come from the reviewer and their authenticity is outside this tool. English day-first dates, 2000–2099, 12- or 24-hour clocks and UTC, GMT or IST labels are supported. Variations may be withheld. Zone abbreviations can be ambiguous. No time-zone inference or automatic conversion is attempted.
+The public pack consists of short, manually captured excerpts dated 20 December 2026. No web crawler refreshes them. Follow the links before acting. Custom excerpts come from the reviewer and their authenticity is outside this tool. The revised rules accept selected English and German day-first dates with month names, years 2000–2099, 12- or 24-hour clocks and an explicit UTC, GMT, IST, CET, CEST, MEZ, MESZ, PST, PDT, EST or EDT label. Variations may be withheld. Zone abbreviations can be ambiguous. No time-zone inference or automatic conversion is attempted.
 
 The server binds to 127.0.0.1 and serves an explicit file list. No private data is needed. Live results stay in process and browser memory. The committed evidence files contain selected demonstration runs only. Opening a source link visits the organizer's website.
 

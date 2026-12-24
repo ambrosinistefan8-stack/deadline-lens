@@ -20,6 +20,8 @@ const sourceList = docs => {
 const pasted = () => $('quotes').value.split('\n').map(q=>q.trim()).filter(Boolean)
 function reset(){
   revision++
+  last=undefined
+  audit=undefined
   $('answer').className=''
   $('answer').innerHTML='<small>READY TO CHECK</small><h2>Registration and submission are separate.</h2><p>Run the agent to check the dates, times and source wording. It will hold an answer if the evidence conflicts.</p>'
   const docs = $('scenario').value==='custom'?pasted().map((quote,i)=>({name:'Pasted excerpt '+(i+1),quote})):examples[$('scenario').value].docs
@@ -56,8 +58,9 @@ function showResult(result){
       const correction=$('correction').value.trim()
       if(!correction) return $('correction').focus()
       const question=$('question').value
-      audit={decision:last.decision,id:last.trace[0].traceId}
+      const previous={decision:last.decision,id:last.trace[0].traceId}
       $('scenario').value='custom';choose()
+      audit=previous
       $('question').value=question;$('quotes').value=correction
       $('run').click()
     }

@@ -1,0 +1,211 @@
+{
+  "suite": "18 additional synthetic cases, written to probe known edge cases",
+  "reference": "d0b1195",
+  "planner": "Rules",
+  "metric": "Future AGI LocalEvaluator / equals",
+  "total": 18,
+  "matchedBefore": 5,
+  "matchedAfter": 18,
+  "reviewed": 10,
+  "wrongReleasesBefore": 5,
+  "wrongReleasesAfter": 0,
+  "cases": [
+    {
+      "case": "Swiss stage order",
+      "expected": "registration=2026-12-31 23:59 MEZ",
+      "previous": "REVIEW",
+      "actual": "registration=2026-12-31 23:59 MEZ",
+      "matchedBefore": 0,
+      "matchedAfter": 1,
+      "comment": "Verified",
+      "citations": [
+        "S2"
+      ]
+    },
+    {
+      "case": "Swiss submission",
+      "expected": "submission=2027-01-07 19:29 MEZ",
+      "previous": "REVIEW",
+      "actual": "submission=2027-01-07 19:29 MEZ",
+      "matchedBefore": 0,
+      "matchedAfter": 1,
+      "comment": "Verified",
+      "citations": [
+        "S2"
+      ]
+    },
+    {
+      "case": "Swiss pair reversed",
+      "expected": "registration=2026-12-31 23:59 MEZ | submission=2027-01-07 19:29 MEZ",
+      "previous": "REVIEW",
+      "actual": "registration=2026-12-31 23:59 MEZ | submission=2027-01-07 19:29 MEZ",
+      "matchedBefore": 0,
+      "matchedAfter": 1,
+      "comment": "Verified",
+      "citations": [
+        "S2",
+        "S1"
+      ]
+    },
+    {
+      "case": "German month with umlaut",
+      "expected": "submission=2027-03-16 11:00 MEZ",
+      "previous": "REVIEW",
+      "actual": "submission=2027-03-16 11:00 MEZ",
+      "matchedBefore": 0,
+      "matchedAfter": 1,
+      "comment": "Verified",
+      "citations": [
+        "S1"
+      ]
+    },
+    {
+      "case": "Central European summer time",
+      "expected": "submission=2027-07-05 15:05 CEST",
+      "previous": "REVIEW",
+      "actual": "submission=2027-07-05 15:05 CEST",
+      "matchedBefore": 0,
+      "matchedAfter": 1,
+      "comment": "Verified",
+      "citations": [
+        "S1"
+      ]
+    },
+    {
+      "case": "Leap day before midnight",
+      "expected": "registration=2028-02-29 23:59 CET",
+      "previous": "REVIEW",
+      "actual": "registration=2028-02-29 23:59 CET",
+      "matchedBefore": 0,
+      "matchedAfter": 1,
+      "comment": "Verified",
+      "citations": [
+        "S1"
+      ]
+    },
+    {
+      "case": "Midnight Pacific label",
+      "expected": "submission=2027-01-01 00:00 PST",
+      "previous": "REVIEW",
+      "actual": "submission=2027-01-01 00:00 PST",
+      "matchedBefore": 0,
+      "matchedAfter": 1,
+      "comment": "Verified",
+      "citations": [
+        "S1"
+      ]
+    },
+    {
+      "case": "Unlabelled short correction",
+      "expected": "REVIEW",
+      "previous": "submission=2027-01-07 18:29 UTC",
+      "actual": "REVIEW",
+      "matchedBefore": 0,
+      "matchedAfter": 1,
+      "comment": "One or more excerpts cannot be verified.",
+      "citations": []
+    },
+    {
+      "case": "Unlabelled Swiss correction",
+      "expected": "REVIEW",
+      "previous": "submission=2027-01-07 18:29 UTC",
+      "actual": "REVIEW",
+      "matchedBefore": 0,
+      "matchedAfter": 1,
+      "comment": "One or more excerpts cannot be verified.",
+      "citations": []
+    },
+    {
+      "case": "Unlabelled US-style correction",
+      "expected": "REVIEW",
+      "previous": "submission=2027-01-07 18:29 UTC",
+      "actual": "REVIEW",
+      "matchedBefore": 0,
+      "matchedAfter": 1,
+      "comment": "One or more excerpts cannot be verified.",
+      "citations": []
+    },
+    {
+      "case": "Unlabelled numeric short date",
+      "expected": "REVIEW",
+      "previous": "submission=2027-01-07 18:29 UTC",
+      "actual": "REVIEW",
+      "matchedBefore": 0,
+      "matchedAfter": 1,
+      "comment": "One or more excerpts cannot be verified.",
+      "citations": []
+    },
+    {
+      "case": "Withdrawn deadline without a date",
+      "expected": "REVIEW",
+      "previous": "submission=2027-01-07 18:29 UTC",
+      "actual": "REVIEW",
+      "matchedBefore": 0,
+      "matchedAfter": 1,
+      "comment": "One or more excerpts cannot be verified.",
+      "citations": []
+    },
+    {
+      "case": "Swiss date conflict",
+      "expected": "REVIEW",
+      "previous": "REVIEW",
+      "actual": "REVIEW",
+      "matchedBefore": 1,
+      "matchedAfter": 1,
+      "comment": "The sources disagree. Ask the organizer which deadline applies.",
+      "citations": []
+    },
+    {
+      "case": "Swiss impossible date",
+      "expected": "REVIEW",
+      "previous": "REVIEW",
+      "actual": "REVIEW",
+      "matchedBefore": 1,
+      "matchedAfter": 1,
+      "comment": "One or more excerpts cannot be verified.",
+      "citations": []
+    },
+    {
+      "case": "No cross-stage timezone borrowing",
+      "expected": "REVIEW",
+      "previous": "REVIEW",
+      "actual": "REVIEW",
+      "matchedBefore": 1,
+      "matchedAfter": 1,
+      "comment": "No excerpt gives a full date, year, time and zone.",
+      "citations": []
+    },
+    {
+      "case": "Different explicit zone labels",
+      "expected": "REVIEW",
+      "previous": "REVIEW",
+      "actual": "REVIEW",
+      "matchedBefore": 1,
+      "matchedAfter": 1,
+      "comment": "The sources disagree. Ask the organizer which deadline applies.",
+      "citations": []
+    },
+    {
+      "case": "Unsupported format remains a hold",
+      "expected": "REVIEW",
+      "previous": "REVIEW",
+      "actual": "REVIEW",
+      "matchedBefore": 1,
+      "matchedAfter": 1,
+      "comment": "One or more excerpts cannot be verified.",
+      "citations": []
+    },
+    {
+      "case": "Same zone in a bilingual pair",
+      "expected": "submission=2027-01-07 19:29 MEZ",
+      "previous": "REVIEW",
+      "actual": "submission=2027-01-07 19:29 MEZ",
+      "matchedBefore": 0,
+      "matchedAfter": 1,
+      "comment": "Verified",
+      "citations": [
+        "S1"
+      ]
+    }
+  ]
+}

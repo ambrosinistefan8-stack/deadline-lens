@@ -1,0 +1,92 @@
+[
+  {
+    "case": "Swiss stage order",
+    "expected": "registration=2026-12-31 23:59 MEZ",
+    "before": "REVIEW"
+  },
+  {
+    "case": "Swiss submission",
+    "expected": "submission=2027-01-07 19:29 MEZ",
+    "before": "REVIEW"
+  },
+  {
+    "case": "Swiss pair reversed",
+    "expected": "registration=2026-12-31 23:59 MEZ | submission=2027-01-07 19:29 MEZ",
+    "before": "REVIEW"
+  },
+  {
+    "case": "German month with umlaut",
+    "expected": "submission=2027-03-16 11:00 MEZ",
+    "before": "REVIEW"
+  },
+  {
+    "case": "Central European summer time",
+    "expected": "submission=2027-07-05 15:05 CEST",
+    "before": "REVIEW"
+  },
+  {
+    "case": "Leap day before midnight",
+    "expected": "registration=2028-02-29 23:59 CET",
+    "before": "REVIEW"
+  },
+  {
+    "case": "Midnight Pacific label",
+    "expected": "submission=2027-01-01 00:00 PST",
+    "before": "REVIEW"
+  },
+  {
+    "case": "Unlabelled short correction",
+    "expected": "REVIEW",
+    "before": "submission=2027-01-07 18:29 UTC"
+  },
+  {
+    "case": "Unlabelled Swiss correction",
+    "expected": "REVIEW",
+    "before": "submission=2027-01-07 18:29 UTC"
+  },
+  {
+    "case": "Unlabelled US-style correction",
+    "expected": "REVIEW",
+    "before": "submission=2027-01-07 18:29 UTC"
+  },
+  {
+    "case": "Unlabelled numeric short date",
+    "expected": "REVIEW",
+    "before": "submission=2027-01-07 18:29 UTC"
+  },
+  {
+    "case": "Withdrawn deadline without a date",
+    "expected": "REVIEW",
+    "before": "submission=2027-01-07 18:29 UTC"
+  },
+  {
+    "case": "Swiss date conflict",
+    "expected": "REVIEW",
+    "before": "REVIEW"
+  },
+  {
+    "case": "Swiss impossible date",
+    "expected": "REVIEW",
+    "before": "REVIEW"
+  },
+  {
+    "case": "No cross-stage timezone borrowing",
+    "expected": "REVIEW",
+    "before": "REVIEW"
+  },
+  {
+    "case": "Different explicit zone labels",
+    "expected": "REVIEW",
+    "before": "REVIEW"
+  },
+  {
+    "case": "Unsupported format remains a hold",
+    "expected": "REVIEW",
+    "before": "REVIEW"
+  },
+  {
+    "case": "Same zone in a bilingual pair",
+    "expected": "submission=2027-01-07 19:29 MEZ",
+    "before": "REVIEW"
+  }
+]

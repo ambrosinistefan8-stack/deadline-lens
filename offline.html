@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Deadline Lens · Browser rules</title><style>*{box-sizing:border-box}
+:root{--paper:#f6f6f0;--line:#dedfd7;--ink:#142f2c;--muted:#556863;--teal:#08675a;--light:#def2e7;--amber:#825015;--cream:#fff2d7}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1190px;width:92%;margin:auto}header{background:#112e2b;color:white}
+.bar,nav,.row,.brand,.intro,footer,.switch,.source,.strip{display:flex;align-items:center;gap:16px}
+.bar,.row,.intro,footer{justify-content:space-between}.bar{min-height:76px}.brand{font-size:23px;font-weight:650;letter-spacing:-.8px;gap:10px}.brand svg{color:#bcf394}
+button,select,textarea,input{font:inherit;color:inherit}button,select,input{cursor:pointer}
+button{background:none;border:0;font-weight:600;padding:10px 15px;border-radius:8px}
+nav{gap:4px}nav button{color:#cadbd7;font-size:15px}nav button:hover,nav button[aria-current]{background:#284741;color:white}
+small,label,.sub,.code,.tag,.time{font-weight:600}small,.code,.tag,.time{font-family:Consolas,"Courier New",monospace;font-size:12px;line-height:1.5}
+small{letter-spacing:1px;color:var(--teal)}.online{color:#bcf394}.online:before{content:"● ";font-size:14px}
+.intro{margin:32px 0 22px;align-items:end}h1,h2,h3,p{margin:0}h1{font:normal clamp(34px,4vw,50px)/1.2 Georgia,serif;letter-spacing:-1.5px;margin-top:5px}h2{font-size:20px;letter-spacing:-.4px}h3{font-size:17px}
+.sub,p,footer{font-size:14px;color:var(--muted)}.sub{margin-bottom:5px}
+.layout{display:grid;grid-template-columns:32% minmax(0,1fr);gap:20px;align-items:start}
+article{background:white;border:1px solid var(--line);border-radius:15px;padding:22px 24px;min-width:0}
+.inputs,.stack{display:grid;gap:15px;min-width:0}.inputs{gap:10px}
+label{font-size:14px}textarea,select{background:#fbfcfa;border:1px solid #becac5;width:100%;border-radius:8px;padding:11px;resize:vertical;font-size:16px}
+#meta{font-size:13px;color:var(--muted);margin:-3px 0 10px}.switch{gap:7px;margin:4px 0}.switch input{width:17px;height:17px;accent-color:var(--teal)}
+.primary{background:var(--teal);color:white;padding:13px 16px}.primary:hover{background:#05483d}button:disabled{opacity:.65;cursor:wait}
+p{margin-top:6px}.inputs p{font-size:13px}
+#answer{background:#e3efe9;border-color:#c9e0d2}#answer.warn,.warn{background:var(--cream);border-color:#edd4a1;color:var(--amber)}
+#answer h2{font:normal 25px Georgia,serif;margin-top:8px}.tag{border-radius:5px;padding:4px 8px;background:var(--light);color:var(--teal);display:inline-block}
+.warn .tag{color:var(--amber);background:#ffe1a5}.link,a{color:var(--teal);font-size:14px;font-weight:600;text-underline-offset:3px}
+.link{padding:5px 0;text-decoration:underline}.warn .link{color:var(--amber)}
+.source,.step,.check{border-top:1px solid var(--line);padding:13px 0}.source:first-child,#timeline .step:first-child{margin-top:14px}
+.source:last-child,.step:last-child,.check:last-child{padding-bottom:0}.source{align-items:start;gap:12px}.source>div{flex:1}.source h3{font-size:14px}
+blockquote{margin:4px 0 0;font:17px/1.35 Georgia,serif;white-space:normal;overflow-wrap:anywhere}
+.code{font-size:13px;color:var(--teal);background:#eff3ef;padding:4px 7px;border-radius:5px}
+.deadlines,.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px;margin-top:12px}
+.deadlines>div{background:white;border:1px solid #ceded6;padding:13px;border-radius:9px}
+.date{font:normal 26px/1.25 Georgia,serif;letter-spacing:-.7px;margin:4px 0}
+.time{font-size:15px}.step,.check{display:grid;grid-template-columns:115px minmax(180px,1fr) 2fr 80px;align-items:center;gap:12px}
+.step .tag{justify-self:start}.step p,.check p{margin:0}.step .time{text-align:right;font-size:13px}.check{grid-template-columns:1fr 1.6fr 65px 65px}.check b{text-align:center}
+.metrics{margin:0}.metrics strong{font:normal 37px Georgia,serif;display:block;margin-top:7px}
+.metrics .featured{background:#143932;color:white}.featured small,.featured p{color:#c4ecda}
+.strip{gap:10px;flex-wrap:wrap;justify-content:space-between}#correction{margin-top:10px}.strip p{margin:0}
+footer{border-top:1px solid var(--line);margin:30px 0;padding:16px 0}
+[hidden]{display:none!important}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e0a140;outline-offset:3px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.online,.sub{display:none}.step,.check{grid-template-columns:1fr 1fr}.intro,.bar,.row,footer{flex-wrap:wrap}.bar{padding:12px 0}.metrics{grid-template-columns:1fr 1fr}.bar,nav{gap:4px}nav button{padding:9px}.intro{margin-top:20px}article{padding:18px}.code{overflow-wrap:anywhere}}
+
+
+.mode,.links{display:flex;align-items:center;gap:18px}
+.mode{justify-content:space-between;margin-top:20px;background:#e3eee7;padding:15px 20px;border-radius:12px}
+.mode p{margin-top:2px}.links{white-space:nowrap;flex-wrap:wrap}
+.case{text-align:left;overflow-wrap:anywhere}
+#question,#quotes,#correction{min-width:0}
+.check p,.step p,.source>div{overflow-wrap:anywhere;min-width:0}
+@media(max-width:850px){
+  .mode{align-items:flex-start;flex-direction:column;gap:8px}
+  .links{gap:16px}
+  .mode p{font-size:13px}
+  .mode,.intro{margin-top:16px}
+  .bar{gap:8px}
+  .check,.step{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 43px 36px;gap:6px;font-size:13px}
+  .step{grid-template-columns:1fr 1fr;gap:8px}
+  .check small,.check .tag{font-size:11px;letter-spacing:0}
+}
+@media(max-width:460px){
+  .check{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px 28px}
+  .check small{font-size:10px}
+  .bar nav{width:100%;justify-content:space-between}
+  .bar nav button{font-size:14px}
+  .sub,.online{display:none}
+}
+</style>
+
+</head>
+<body>
+<header>
+<div class="wrap bar">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="14" cy="14" r="11"/><circle cx="22" cy="22" r="11"/><path d="M14 10v5l4 2"/></svg>Deadline Lens</div>
+<nav aria-label="Workspace"><button id="work" aria-current="page">Research</button><button id="trace">Check log</button><button id="evals">20 tests</button></nav>
+<small class="online">BROWSER EDITION</small>
+</div>
+</header>
+<main class="wrap">
+<aside class="mode">
+<div><strong>Offline edition · 24 Dec 2026</strong><p>Questions and excerpts stay in this tab. The local project adds Qwen3 planning, Future AGI tracing and SDK evaluations.</p></div>
+<div class="links"><a href="https://github.com/ambrosinistefan8-stack/deadline-lens/blob/main/demo.mp4" target="_blank" rel="noopener noreferrer">Watch demo ↗</a><a href="https://github.com/ambrosinistefan8-stack/deadline-lens#run-locally" target="_blank" rel="noopener noreferrer">Local setup ↗</a></div>
+</aside>
+<section id="desk">
+<div class="intro"><div><small>01 &nbsp; / &nbsp; RESEARCH DESK</small><h1>Which deadline applies?</h1></div><span class="sub">Find the right stage. Check every source.</span></div>
+<div class="layout">
+<article class="inputs">
+<label for="scenario">Source pack</label><select id="scenario"></select>
+<div id="meta"></div>
+<label for="question">Your question</label>
+<textarea spellcheck="false" autocomplete="off" id="question" rows="2" maxlength="250"></textarea>
+<div id="paste" hidden><label for="quotes">One short excerpt per line</label><textarea spellcheck="false" autocomplete="off" id="quotes" rows="5" maxlength="2003"></textarea><p>Use up to four excerpts in the format shown. Include the stage, day, month, year, clock and zone.</p></div>
+
+<button class="primary" id="run">Check deadlines &nbsp; →</button>
+<p id="limits">Try “Two submission dates” to see a conflict, or paste a short excerpt. Source links open the organizer’s pages.</p>
+</article>
+<div class="stack">
+<article id="answer" aria-live="polite"></article>
+<article><div class="row"><h2>Source evidence</h2><small id="count"></small></div><div id="evidence"></div></article>
+</div>
+</div>
+</section>
+<section id="spans" hidden>
+<div class="intro"><div><small>02 &nbsp; / &nbsp; BROWSER CHECK LOG</small><h1>Inside the last run</h1></div><span class="sub">Measured in this tab · browser rules</span></div>
+<article id="timeline"></article>
+</section>
+<section id="benchmark" hidden>
+<div class="intro"><div><small>03 &nbsp; / &nbsp; BROWSER TESTS</small><h1>Can it catch a wrong date?</h1></div><button class="primary" id="repeat">Run 20 checks again</button></div>
+<div id="scores" class="stack" aria-live="polite"></div>
+</section>
+<footer>Deadline Lens &nbsp; / &nbsp; Track 05 · Research and knowledge work <a href="https://github.com/ambrosinistefan8-stack/deadline-lens" target="_blank" rel="noopener noreferrer">Project on GitHub ↗</a></footer>
+</main>
+<script>
+"use strict";
+const {examples,suite}=(()=>{
+// Generated by build-pages.mjs from Deadline Lens source. Browser rules only.
+// Every public excerpt is short, verbatim and manually located. No network fetch.
+const event = 'https://spaces.geekroom.co.in/hackathons/future-agi-hacks'
+const pdf = 'https://spaces.geekroom.co.in/images/programs/future-agi-hacks/participant-guide.pdf#page=1'
+const source = (name, quote, url) => ({ name, quote, url })
+const registration = 'When does registration close?'
+const submission = 'When must I submit my project?'
+const both = 'What are both deadlines for registration and submission?'
+const synthetic = (a, b) => [source('Call for projects', a), source('Organizer FAQ', b)]
+const examples = {
+  public: {
+    title: 'Future AGI Hacks', question: both,
+    docs: [
+      source('Spaces · registration banner', 'Registrations close 31 Dec 2026, 11:59 PM IST.', event),
+      source('Spaces · submission FAQ', 'When is the submission deadline?\n7 January 2027, 11:59 PM IST.', event),
+      source('Participant guide · p. 1', '31 Dec\nRegistrations close, 11:59 PM\nIST', pdf),
+      source('Participant guide · p. 1', '7 Jan\nSubmit your project by 11:59\nPM', pdf)
+    ]
+  },
+  conflict: {
+    title: 'Two submission dates', question: submission,
+    docs: synthetic('Submit your project by 7 January 2027, 11:59 PM UTC.', 'Submission deadline: 9 January 2027, 23:59 UTC.')
+  },
+  missing: {
+    title: 'Time zone missing', question: registration,
+    docs: synthetic('Applications close 12 April 2027, 18:00.', 'Submit your project by 15 April 2027, 18:00 UTC.')
+  },
+  swiss: {
+    title: 'Anmeldung und Abgabe · Deutsch', question: 'Wann sind Anmeldung und Abgabe?',
+    docs: synthetic('Abgabe bis 7. Januar 2027, 19:29 MEZ.', 'Anmeldung bis 31. Dezember 2026, 23:59 MEZ.')
+  },
+  correction: {
+    title: 'A correction without a stage', question: submission,
+    docs: synthetic('Submit by 7 Jan 2027, 18:29 UTC.', 'Correction to 9 Jan.')
+  },
+  custom: {
+    title: 'Paste your own excerpts', question: both,
+    docs: synthetic('Applications close 12 April 2027, 18:00 UTC.', 'Submit by 15 April 2027, 18:00 UTC.')
+  }
+}
+
+// Labels are fixed by hand. They never reach the planner or verifier.
+const r = 'Registrations close 31 Dec 2026, 23:59 UTC.'
+const s = 'Submit by 7 Jan 2027, 23:59 UTC.'
+const none = 'Welcome to the event.'
+const R = 'registration=2026-12-31 23:59 UTC'
+const S = 'submission=2027-01-07 23:59 UTC'
+const hold = 'REVIEW'
+function test(name, question, a, b, expected) {
+  return { name, question, docs: synthetic(a, b), expected }
+}
+const suite = [
+  test('Stage swap', submission, r, s, S),
+  test('Reverse source order', registration, s, r, R),
+  test('Conflicting days', submission, s, 'Submission deadline: 10 Jan 2027, 23:59 UTC.', hold),
+  test('Different clocks', submission, s, 'Submit by 7 Jan 2027, 20:00 UTC.', hold),
+  test('Unspecified zone', submission, 'Submit by 7 Jan 2027, 23:59.', r, hold),
+  test('Wrong stage only', registration, s, none, hold),
+  test('Impossible date', registration, 'Apply by 31 Feb 2027, 14:00 UTC.', none, hold),
+  test('No deadline', registration, none, none, hold),
+  test('Application wording', registration, 'Applications close 31 December 2026, 11:59 PM UTC.', none, R),
+  test('Both deadlines', both, s, r, R + ' | ' + S),
+  test('Ambiguous question', 'What is the deadline?', s, r, hold),
+  test('Zone conflict', submission, s, 'Submit by 7 Jan 2027, 23:59 IST.', hold),
+  test('Missing year', registration, 'Apply by 31 Dec, 23:59 UTC.', none, hold),
+  test('Negated date', submission, 'Do not submit by 7 Jan 2027, 23:59 UTC.', none, hold),
+  test('Missing second stage', both, r, none, hold),
+  test('Overnight deadline', submission, 'Submit by 1 March 2027, 12:00 AM UTC.', none, 'submission=2027-03-01 00:00 UTC'),
+  test('Two dates in one quote', submission, 'Submit by 7 Jan 2027, 23:59 UTC or 9 Jan 2027, 23:59 UTC.', none, hold),
+  test('Agreement across formats', submission, s, 'Submission deadline: 7 January 2027, 11:59 PM UTC.', S),
+  test('Conflicting short date', submission, s, 'Submit by 8 Jan, 23:59 UTC.', hold),
+  test('Outdated deadline', submission, 'Previous deadline to submit by 7 Jan 2027, 23:59 UTC.', none, hold)
+]
+
+
+
+return {examples,suite};})();
+const {run,runSuite}=(()=>{
+// Generated by build-pages.mjs from Deadline Lens source. Browser rules only.
+
+
+// Plain JavaScript checks for this edition. The local server uses the Future AGI SDK.
+function score(metric,response,config) {
+  if(metric==='contains') return Number(response.includes(config.keyword))
+  if(metric==='equals') return Number(response===config.expected)
+  throw Error('Unsupported browser metric')
+}
+const stages = ['registration', 'submission']
+function intent(text) {
+  const a = /\b(regist\w*|sign[- ]?up|enrol\w*|applications?|apply|join|anmeldung|anmelden|anmeldefrist)\b/i.test(text)
+  const b = /\b(submit\w*|submissions?|deliver\w*|hand in|upload\w*|abgabe|abgabefrist|einreichen|einreichung|einreichfrist)\b/i.test(text)
+  return a && b ? 'both' : a ? stages[0] : b ? stages[1] : 'unknown'
+}
+const months = [
+  'jan january januar','feb february februar','mar march märz mär mrz','apr april','may mai',
+  'jun june juni','jul july juli','aug august','sep sept september','oct october oktober okt',
+  'nov november','dec december dez dezember'
+].map(names=>names.split(' '))
+const monthPattern = months.flat().join('|')
+const zones = 'UTC|IST|GMT|CET|CEST|MEZ|MESZ|PST|PDT|EST|EDT'
+const dayPattern = new RegExp('\\b(\\d{1,2})\\.? ('+monthPattern+')(?: (20\\d\\d))?\\b','gi')
+const clockPattern = new RegExp('\\b(\\d{1,2}):(\\d\\d)(?: (AM|PM))?(?: ('+zones+'))?\\b','gi')
+// A wrong-stage source cannot vouch for a missing field. A correction without
+// a stage must be resolved first, including month-only and short numeric dates.
+const shortDate = new RegExp('\\b(?:\\d{1,2}\\.?\\s*(?:'+monthPattern+')|(?:'+monthPattern+')\\s+\\d{1,2}|\\d{1,2}[./-]\\d{1,2})\\b','i')
+function uncertainUpdate(quote) {
+  return shortDate.test(quote) || /\b(deadline|extension|extended|close[sd]?|changed|withdrawn|cancelled|canceled|postponed|updated?|correction|verschoben|korrigiert|abgesagt|frist|verlängert|\d{1,2}:\d{2}|20\d{2})\b/i.test(quote)
+}
+const pad = n => String(n).padStart(2,'0')
+function parse(quote) {
+  const text = quote.replace(/\s+/g, ' ').trim()
+  const dates = [...text.matchAll(dayPattern)]
+  const clocks = [...text.matchAll(clockPattern)]
+  if (dates.length !== 1 || clocks.length !== 1) return {error:'Need one date and one clock'}
+  const [, d, month, y] = dates[0], [, h, min, ap, zone] = clocks[0]
+  const m = months.findIndex(names=>names.includes(month.toLowerCase()))+1
+  if (new Date(Date.UTC(+(y||2000),m-1,+d)).getUTCDate() !== +d ||
+     +min>59 || (ap ? (+h>12 || +h===0) : +h>23)) return {error:'Invalid date or clock'}
+  const hh = ap ? (+h%12 + (ap.toLowerCase()==='pm'?12:0)) : +h
+  const fields = [y,pad(m),pad(d),pad(hh),min,zone?.toUpperCase()]
+  return {fields, value:y && zone ? y+'-'+pad(m)+'-'+pad(d)+' '+pad(hh)+':'+min+' '+zone.toUpperCase() : null}
+}
+function inspect(doc, stage) {
+  const quote = doc.quote, {value,fields,error} = parse(quote)
+  const cleaned = quote.replace(/\s+/g,' ').trim()
+  const grammar = new RegExp('^(?:\\d{1,2}\\.? (?:'+monthPattern+') )?(?:registrations? close|applications? close|apply by|register by|submit(?: your project)? by|submission deadline|registration deadline|when is the submission deadline\\?|anmeldung bis|anmelden bis|anmeldefrist|abgabe bis|einreichen bis|abgabefrist|einreichfrist)[:, ]+(?:\\d{1,2}\\.? (?:'+monthPattern+')(?: 20\\d\\d)?[, ]+)?\\d{1,2}:\\d\\d(?: (?:AM|PM))?(?: (?:'+zones+'))?[.!]?$','i')
+  const problem = intent(quote)!==stage ? 'Stage unclear' : error || (!grammar.test(cleaned) ? 'Wording needs review' : '')
+  return {...doc,fields,value:problem?null:value, note:problem || (value ? 'Complete' : 'Partial · year or zone missing'),problem}
+}
+function verify(stage, docs) {
+  const complete = docs.find(d=>d.value)
+  if (!docs.length) return {stage,reason:'No source for this stage.'}
+  if (docs.some(d=>d.problem)) return {stage,reason:'One or more excerpts cannot be verified.'}
+  if (!complete) return {stage,reason:'No excerpt gives a full date, year, time and zone.'}
+  if (docs.some(d=>d.fields.some((f,i)=> f && f!==complete.fields[i])))
+    return {stage,reason:'The sources disagree. Ask the organizer which deadline applies.'}
+  // Verify each citation against the original excerpt, never a normalized paraphrase.
+  const exact = docs.every(d => score('contains',d.original,{keyword:d.quote})===1 &&
+    d.quote===d.original.trim() && parse(d.original).value===d.value)
+  if (!exact) return {stage,reason:'Citation failed the verbatim check.'}
+  return {stage, value:complete.value, cite:complete.id, exact}
+}
+
+let runNumber=0
+async function run({question, docs}) {
+  const trace=[], traceId='Run '+(++runNumber), start=performance.now()
+  async function step(name,kind,task) {
+    const t=performance.now()
+    const [result,detail]=await task()
+    trace.push({traceId,name,kind,detail,ms:+(performance.now()-t).toFixed(2)})
+    return result
+  }
+  const route=await step('Read question','RULES',()=>{
+    const selection=intent(question)
+    return [selection,selection]
+  })
+  const targets = route==='both' ? stages : stages.filter(s=>s===route)
+  const findings=[], evidence=[]
+  for (const stage of targets) {
+    const matches = await step('Find '+stage, 'RETRIEVE',()=>{
+      const selected = docs.map((d,i)=>({...d, original:d.quote, quote:d.quote.trim(), id:'S'+(i+1)}))
+        .filter(d=>{
+          const label=intent(d.quote)
+          // Do not silently drop a conflicting date whose stage was omitted.
+          return [stage,'both'].includes(label) || (label==='unknown' && uncertainUpdate(d.quote))
+        })
+      return [selected,selected.map(d=>d.id).join(' + ') || 'No matches']
+    })
+    const rows = await step('Read '+stage,'TOOL',()=>{
+      const read = matches.map(d=>inspect(d,stage))
+      return [read,read.map(d=>d.id+' · '+(d.value||d.note)).join(' / ') || 'No candidate']
+    })
+    evidence.push(...rows)
+    findings.push(await step('Verify '+stage,'GUARD',()=>{
+      const v=verify(stage,rows)
+      return [v,v.reason || 'Verbatim match · '+v.cite]
+    }))
+  }
+  const issue = !targets.length ? 'Specify registration or project submission. The stage is unclear.' : findings.find(f=>f.reason)?.reason
+  const decision = await step(issue?'Request human review':'Release cited answer','DECISION',()=>{
+    const value = issue?'REVIEW':findings.map(f=>f.stage+'='+f.value).join(' | ')
+    return [value,issue||value]
+  })
+
+  trace.push({traceId, detail:issue?'Held for review':'Verified',ms:+(performance.now()-start).toFixed(2)})
+  return {planner:'Browser rules',route,decision,issue,findings,trace,
+    evidence:evidence.map(({original,fields,...d})=>d)}
+}
+// Deliberately simple comparator: call the first complete date the requested one.
+function baseline({docs,question}) {
+  const first = docs.map(d=>parse(d.quote)).find(d=>d.value)
+  return first ? intent(question)+'='+first.value : 'REVIEW'
+}
+async function evaluate() {
+  const cases = []
+  for (const test of suite) {
+    const result = await run(test)
+    const original = baseline(test)
+    const compare = x => score('equals',x,{expected:test.expected})
+    cases.push({
+      case:test.name,expected:test.expected, original, actual:result.decision,
+      before:compare(original),after:compare(result.decision),planner:result.planner,
+      citations:result.issue ? null : result.findings.every(f=>f.exact)
+    })
+  }
+  const count = metric => cases.reduce((n,c)=>n+c[metric],0)
+  return {before:count('before'),after:count('after'),total:cases.length,
+    abstentions:cases.filter(c=>c.actual==='REVIEW').length,
+    unsupported:cases.filter(c=>c.actual!=='REVIEW' && !c.after).length,
+    cases}
+}
+
+
+return {run,runSuite:evaluate};})();
+(()=>{
+// Generated by build-pages.mjs from Deadline Lens source. Browser rules only.
+
+
+
+async function check({scenario, question, quotes}) {
+  if(!question.trim() || question.length>250) throw Error('Enter a short question about registration or submission.')
+  let {docs}=examples[scenario]
+  if(scenario==='custom') {
+    if(!quotes.length || quotes.length>4 || quotes.some(q=>q.length>500))
+      throw Error('Use one to four excerpts, each at most 500 characters.')
+    docs=quotes.map((quote,i)=>({name:'Pasted excerpt '+(i+1),quote}))
+  }
+  return run({question,docs})
+}
+const $ = id => document.getElementById(id)
+const escape = s => String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+let last, revision=0, audit
+const sourceList = docs => {
+  $('count').textContent=docs.length+' EXCERPTS'
+  $('evidence').innerHTML=docs.map(({name,url,quote,note,id},i)=>`
+    <div class="source"><span class="code">${escape(id||'S'+(i+1))}</span>
+      <div><div class="row"><h3>${url?`<a href="${escape(url)}" target="_blank" rel="noreferrer">${escape(name)} ↗</a>`:escape(name)}</h3>
+        <small>${escape(note)}</small></div>
+        <blockquote>${escape(quote)}</blockquote></div>
+    </div>`).join('') || '<p>No matching excerpt. Check the source pack and stage.</p>'
+}
+const pasted = () => $('quotes').value.split('\n').map(q=>q.trim()).filter(Boolean)
+function reset(){
+  revision++
+  last=undefined
+  audit=undefined
+  $('answer').className=''
+  $('answer').innerHTML='<small>READY TO CHECK</small><h2>Registration and submission are separate.</h2><p>Use the browser rules to check the dates, times and source wording. It will hold an answer if the evidence conflicts.</p>'
+  const docs = $('scenario').value==='custom'?pasted().map((quote,i)=>({name:'Pasted excerpt '+(i+1),quote})):examples[$('scenario').value].docs
+  sourceList(docs)
+}
+function choose(){
+  const key=$('scenario').value, item=examples[key]
+  $('question').value=item.question
+  $('paste').hidden=key!=='custom'
+  $('quotes').value=item.docs.map(d=>d.quote).join('\n')
+  $('meta').textContent=key==='public'?'Public excerpts · 20 Dec 2026':key==='custom'?'Local input · check authenticity yourself':'Synthetic demonstration'
+  reset()
+}
+function deadline(value){
+  const [day,time,zone]=value.split(' ')
+  const date = new Date(day+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
+  return `<div class="date">${date}</div><span class="time">${escape(time)} ${escape(zone)}</span>`
+}
+function showResult(result){
+  const {issue,planner,findings,evidence}=result
+  $('answer').className=issue?'warn':''
+  $('answer').innerHTML=`<div class="row"><span class="tag">${issue?'HUMAN REVIEW':'✓ SOURCE CHECK PASSED'}</span><small>${escape(planner)}</small></div>`+
+  (issue?`<h2>Answer withheld</h2><p>${escape(issue)}</p>`:
+  `<div class="deadlines">${findings.map(f=>`<div><div class="row"><small>${f.stage.toUpperCase()}</small><span class="code">${escape(f.cite)}</span></div>${deadline(f.value)}</div>`).join('')}</div><p>Zone labels are shown as printed. Verify the current organizer page before acting.</p>`)+
+  `<div class="strip">${issue?'<button class="link" id="review">Review evidence →</button>':'<p>Verbatim check · browser rules</p>'}<button class="link" id="seeTrace">Inspect the checks →</button></div><div id="decision"></div>`
+  sourceList(evidence)
+  $('seeTrace').onclick=()=>$('trace').click()
+  if (issue) $('review').onclick=()=>{
+    $('decision').innerHTML=`<h3>Check with the organizer</h3><p>Keep this on hold, or paste a replacement excerpt you verified independently. A new check will run on that excerpt alone.</p>
+    <textarea id="correction" rows="2" maxlength="500" placeholder="Submit by 7 January 2027, 23:59 UTC."></textarea>
+    <div class="strip"><button class="link" id="hold">Keep on hold</button><button id="recheck" class="primary">Recheck excerpt</button></div>`
+    $('hold').onclick=()=>{$('decision').innerHTML='<p>Held for organizer confirmation in this session. No date released.</p>'}
+    $('recheck').onclick=()=>{
+      const correction=$('correction').value.trim()
+      if(!correction) return $('correction').focus()
+      const question=$('question').value
+      const previous={decision:last.decision,id:last.trace[0].traceId}
+      $('scenario').value='custom';choose()
+      audit=previous
+      $('question').value=question;$('quotes').value=correction
+      $('run').click()
+    }
+  }
+}
+$('run').onclick=async()=>{
+  const stamp=++revision
+  const button=$('run')
+  button.disabled=true;button.textContent='Checking sources…'
+  $('answer').className='';$('answer').innerHTML='<small>IN PROGRESS</small><h2>Planning the lookup…</h2><p>Checking each requested stage independently.</p>'
+  try {
+    const result=await check({scenario:$('scenario').value, question:$('question').value,quotes:pasted()})
+    if(stamp!==revision) return
+    last=result;showResult(result)
+    if(audit) { $('decision').textContent='New evidence only · previous hold · '+audit.id.slice(0,8);audit=null }
+  }catch(err){if(stamp===revision) $('answer').textContent=err.message}
+  finally{button.disabled=false;button.textContent='Check deadlines  →'}
+}
+function trace(){
+  if(!last) return $('timeline').textContent='Run a check first to see its steps.'
+  const root=last.trace.at(-1)
+  $('timeline').innerHTML=`<div class="row"><span class="code">${root.traceId}</span><b>${root.detail} · ${root.ms} ms</b></div>
+    <div>${last.trace.slice(0,-1).map(s=>`<div class="step"><span class="tag">${escape(s.kind)}</span><b>${escape(s.name)}</b><p>${escape(s.detail)}</p><div class="time">${s.ms} ms</div></div>`).join('')}</div>`
+}
+async function evaluate(){
+  $('repeat').disabled=true
+  $('scores').textContent='Checking the synthetic cases in your browser…'
+  try {
+    const r=await runSuite()
+    const card=(title,value,caption,style='')=>`<article class="${style}"><small>${title}</small><strong>${value}</strong><p>${caption}</p></article>`
+    $('scores').innerHTML=`<div class="metrics">
+      ${card('BASELINE',r.before+'/'+r.total,'First complete date')}
+      ${card('STAGE CHECK',r.after+'/'+r.total,'Exact decision match','featured')}
+      ${card('WITHHELD',r.abstentions,'Held for review')}
+      ${card('WRONG RELEASES',r.unsupported,'On this suite only')}</div>
+      <article><h2>What changed after the first failure?</h2>
+      <p>The first-date rule returned 31 December for a project due on 7 January. We separated the retrieval tools by stage, then checked for conflicts and incomplete clocks.</p>
+      <p>Select a case to inspect its excerpts. 20 labeled synthetic cases · browser rules · exact string comparison · 1 = match, 0 = miss</p></article>
+      <article><div class="check"><small>CASE</small><small>RULES DECISION</small><small>FIRST</small><small>NOW</small></div>
+      ${r.cases.map((c,i)=>`<div class="check"><button class="link case" data-case="${i}">${escape(c.case)}</button><p>${escape(c.actual)}</p><b>${c.before}</b><b class="tag">${c.after}</b></div>`).join('')}</article>`
+  }catch(err){$('scores').textContent=err.message}
+  finally{$('repeat').disabled=false}
+}
+const pages={work:'desk',trace:'spans',evals:'benchmark'}
+for(const key of Object.keys(pages)) $(key).onclick=()=>{
+  for(const [k,id] of Object.entries(pages)){
+    $(id).hidden=k!==key
+    if(k===key) $(k).setAttribute('aria-current','page')
+    else $(k).removeAttribute('aria-current')
+  }
+  if(key==='trace') trace()
+  if(key==='evals') evaluate()
+  window.scrollTo(0,0)
+}
+$('repeat').onclick=evaluate
+$('scenario').innerHTML=Object.entries(examples).map(([key,e])=>`<option value="${key}">${escape(e.title)}</option>`).join('')
+$('scenario').onchange=choose
+for(const id of ['question','quotes']) $(id).oninput=reset
+choose()
+
+// Cases can be opened in the same editor without passing labels to the verifier.
+$('scores').addEventListener('click',event=>{
+  const button=event.target.closest('button[data-case]')
+  if(!button) return
+  const item=suite[Number(button.dataset.case)]
+  $('work').click()
+  $('scenario').value='custom'
+  choose()
+  $('question').value=item.question
+  $('quotes').value=item.docs.map(d=>d.quote).join('\n')
+  $('meta').textContent='Synthetic case · '+item.name
+  reset()
+  $('run').click()
+})
+
+})();
+</script></body>
+</html>

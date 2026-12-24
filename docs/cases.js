@@ -25,6 +25,14 @@ export const examples = {
     title: 'Time zone missing', question: registration,
     docs: synthetic('Applications close 12 April 2027, 18:00.', 'Submit your project by 15 April 2027, 18:00 UTC.')
   },
+  swiss: {
+    title: 'Anmeldung und Abgabe · Deutsch', question: 'Wann sind Anmeldung und Abgabe?',
+    docs: synthetic('Abgabe bis 7. Januar 2027, 19:29 MEZ.', 'Anmeldung bis 31. Dezember 2026, 23:59 MEZ.')
+  },
+  correction: {
+    title: 'A correction without a stage', question: submission,
+    docs: synthetic('Submit by 7 Jan 2027, 18:29 UTC.', 'Correction to 9 Jan.')
+  },
   custom: {
     title: 'Paste your own excerpts', question: both,
     docs: synthetic('Applications close 12 April 2027, 18:00 UTC.', 'Submit by 15 April 2027, 18:00 UTC.')

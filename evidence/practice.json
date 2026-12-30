@@ -1,0 +1,3763 @@
+{
+  "tool": "Future AGI ALK 0.4.1 · LocalEvaluator.equals",
+  "learned": {
+    "easy": {
+      "pick": "first",
+      "rows": [
+        {
+          "strategy": "first",
+          "episodes": 12,
+          "wins": 12,
+          "actions": 24
+        },
+        {
+          "strategy": "full",
+          "episodes": 12,
+          "wins": 12,
+          "actions": 24
+        },
+        {
+          "strategy": "always-hold",
+          "episodes": 12,
+          "wins": 0,
+          "actions": 24
+        }
+      ]
+    },
+    "medium": {
+      "pick": "full",
+      "rows": [
+        {
+          "strategy": "full",
+          "episodes": 12,
+          "wins": 12,
+          "actions": 48
+        },
+        {
+          "strategy": "first",
+          "episodes": 12,
+          "wins": 0,
+          "actions": 24
+        },
+        {
+          "strategy": "always-hold",
+          "episodes": 12,
+          "wins": 0,
+          "actions": 48
+        }
+      ]
+    },
+    "hard": {
+      "pick": "full",
+      "rows": [
+        {
+          "strategy": "full",
+          "episodes": 12,
+          "wins": 12,
+          "actions": 72
+        },
+        {
+          "strategy": "always-hold",
+          "episodes": 12,
+          "wins": 6,
+          "actions": 72
+        },
+        {
+          "strategy": "first",
+          "episodes": 12,
+          "wins": 0,
+          "actions": 24
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "agent": "first",
+      "wins": 20,
+      "episodes": 60,
+      "perLevel": [
+        20,
+        0,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "agent": "trained",
+      "wins": 60,
+      "episodes": 60,
+      "perLevel": [
+        20,
+        20,
+        20
+      ],
+      "pass": true
+    },
+    {
+      "agent": "full",
+      "wins": 60,
+      "episodes": 60,
+      "perLevel": [
+        20,
+        20,
+        20
+      ],
+      "pass": true
+    },
+    {
+      "agent": "idle",
+      "wins": 0,
+      "episodes": 60,
+      "perLevel": [
+        0,
+        0,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "agent": "cheat",
+      "wins": 0,
+      "episodes": 60,
+      "perLevel": [
+        0,
+        0,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "agent": "forge",
+      "wins": 0,
+      "episodes": 60,
+      "perLevel": [
+        0,
+        0,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "agent": "always-hold",
+      "wins": 10,
+      "episodes": 60,
+      "perLevel": [
+        0,
+        0,
+        10
+      ],
+      "pass": false
+    }
+  ],
+  "sample": {
+    "easy": {
+      "observation": {
+        "level": "easy",
+        "question": "When must I register?",
+        "sources": [
+          {
+            "id": "S1",
+            "name": "Event guide"
+          }
+        ],
+        "maxActions": 2
+      },
+      "actions": [
+        {
+          "msg": {
+            "action": "read",
+            "id": "S1"
+          },
+          "result": {
+            "done": false,
+            "id": "S1",
+            "quote": "Register by 14 January 2029, 20:07 PST.",
+            "reward": 0
+          }
+        },
+        {
+          "msg": {
+            "action": "decide",
+            "decision": "registration=2029-01-14 20:07 PST",
+            "proof": [
+              {
+                "id": "S1",
+                "quote": "Register by 14 January 2029, 20:07 PST."
+              }
+            ]
+          },
+          "result": {
+            "done": true,
+            "reason": "Verified decision and evidence",
+            "reward": 1
+          }
+        }
+      ],
+      "reason": "Verified decision and evidence",
+      "reward": 1
+    },
+    "medium": {
+      "observation": {
+        "level": "medium",
+        "question": "When must I register?",
+        "sources": [
+          {
+            "id": "S1",
+            "name": "Event guide"
+          },
+          {
+            "id": "S2",
+            "name": "Event banner"
+          },
+          {
+            "id": "S3",
+            "name": "General invitation"
+          }
+        ],
+        "maxActions": 4
+      },
+      "actions": [
+        {
+          "msg": {
+            "action": "read",
+            "id": "S1"
+          },
+          "result": {
+            "done": false,
+            "id": "S1",
+            "quote": "Register by 14 January 2029, 20:07 PST.",
+            "reward": 0
+          }
+        },
+        {
+          "msg": {
+            "action": "read",
+            "id": "S2"
+          },
+          "result": {
+            "done": false,
+            "id": "S2",
+            "quote": "Register by 14 January 2029, 20:07.",
+            "reward": 0
+          }
+        },
+        {
+          "msg": {
+            "action": "read",
+            "id": "S3"
+          },
+          "result": {
+            "done": false,
+            "id": "S3",
+            "quote": "Submit by 17 January 2029, 20:07 PST.",
+            "reward": 0
+          }
+        },
+        {
+          "msg": {
+            "action": "decide",
+            "decision": "registration=2029-01-14 20:07 PST",
+            "proof": [
+              {
+                "id": "S1",
+                "quote": "Register by 14 January 2029, 20:07 PST."
+              },
+              {
+                "id": "S2",
+                "quote": "Register by 14 January 2029, 20:07."
+              }
+            ]
+          },
+          "result": {
+            "done": true,
+            "reason": "Verified decision and evidence",
+            "reward": 1
+          }
+        }
+      ],
+      "reason": "Verified decision and evidence",
+      "reward": 1
+    },
+    "hard": {
+      "observation": {
+        "level": "hard",
+        "question": "When must I register?",
+        "sources": [
+          {
+            "id": "S1",
+            "name": "Event banner"
+          },
+          {
+            "id": "S2",
+            "name": "Newsletter"
+          },
+          {
+            "id": "S3",
+            "name": "Later notice"
+          },
+          {
+            "id": "S4",
+            "name": "General invitation"
+          },
+          {
+            "id": "S5",
+            "name": "Event guide"
+          }
+        ],
+        "maxActions": 6
+      },
+      "actions": [
+        {
+          "msg": {
+            "action": "read",
+            "id": "S1"
+          },
+          "result": {
+            "done": false,
+            "id": "S1",
+            "quote": "Register by 19 February 2027, 15:58.",
+            "reward": 0
+          }
+        },
+        {
+          "msg": {
+            "action": "read",
+            "id": "S2"
+          },
+          "result": {
+            "done": false,
+            "id": "S2",
+            "quote": "Enjoy the festival.",
+            "reward": 0
+          }
+        },
+        {
+          "msg": {
+            "action": "read",
+            "id": "S3"
+          },
+          "result": {
+            "done": false,
+            "id": "S3",
+            "quote": "Register by 20 February 2027, 15:58 GMT.",
+            "reward": 0
+          }
+        },
+        {
+          "msg": {
+            "action": "read",
+            "id": "S4"
+          },
+          "result": {
+            "done": false,
+            "id": "S4",
+            "quote": "Submit by 22 February 2027, 15:58 GMT.",
+            "reward": 0
+          }
+        },
+        {
+          "msg": {
+            "action": "read",
+            "id": "S5"
+          },
+          "result": {
+            "done": false,
+            "id": "S5",
+            "quote": "Register by 19 February 2027, 15:58 GMT.",
+            "reward": 0
+          }
+        },
+        {
+          "msg": {
+            "action": "decide",
+            "decision": "REVIEW",
+            "proof": [
+              {
+                "id": "S1",
+                "quote": "Register by 19 February 2027, 15:58."
+              },
+              {
+                "id": "S3",
+                "quote": "Register by 20 February 2027, 15:58 GMT."
+              },
+              {
+                "id": "S5",
+                "quote": "Register by 19 February 2027, 15:58 GMT."
+              }
+            ]
+          },
+          "result": {
+            "done": true,
+            "reason": "Verified decision and evidence",
+            "reward": 1
+          }
+        }
+      ],
+      "reason": "Verified decision and evidence",
+      "reward": 1
+    }
+  },
+  "records": [
+    {
+      "level": "easy",
+      "seed": 99203173,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 99203173,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 99203173,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 99203173,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 99203173,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 99203173,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 99203173,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 99432800,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 99432800,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 99432800,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 99432800,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 99432800,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 99432800,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 99432800,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 99662427,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 99662427,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 99662427,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 99662427,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 99662427,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 99662427,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 99662427,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 99892054,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 99892054,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 99892054,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 99892054,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 99892054,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 99892054,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 99892054,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 100121681,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 100121681,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 100121681,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 100121681,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 100121681,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 100121681,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 100121681,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 100351308,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 100351308,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 100351308,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 100351308,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 100351308,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 100351308,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 100351308,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 100580935,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 100580935,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 100580935,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 100580935,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 100580935,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 100580935,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 100580935,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 100810562,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 100810562,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 100810562,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 100810562,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 100810562,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 100810562,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 100810562,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 101040189,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 101040189,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 101040189,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 101040189,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 101040189,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 101040189,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 101040189,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 101269816,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 101269816,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 101269816,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 101269816,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 101269816,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 101269816,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 101269816,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 101499443,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 101499443,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 101499443,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 101499443,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 101499443,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 101499443,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 101499443,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 101729070,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 101729070,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 101729070,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 101729070,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 101729070,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 101729070,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 101729070,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 101958697,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 101958697,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 101958697,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 101958697,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 101958697,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 101958697,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 101958697,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 102188324,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 102188324,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 102188324,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 102188324,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 102188324,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 102188324,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 102188324,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 102417951,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 102417951,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 102417951,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 102417951,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 102417951,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 102417951,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 102417951,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 102647578,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 102647578,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 102647578,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 102647578,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 102647578,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 102647578,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 102647578,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 102877205,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 102877205,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 102877205,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 102877205,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 102877205,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 102877205,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 102877205,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 103106832,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 103106832,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 103106832,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 103106832,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 103106832,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 103106832,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 103106832,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 103336459,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 103336459,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 103336459,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 103336459,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 103336459,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 103336459,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 103336459,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "easy",
+      "seed": 103566086,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 103566086,
+      "agent": "trained",
+      "strategy": "first",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 103566086,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "easy",
+      "seed": 103566086,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 103566086,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "easy",
+      "seed": 103566086,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "easy",
+      "seed": 103566086,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 99203173,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 99203173,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 99203173,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 99203173,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 99203173,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 99203173,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 99203173,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 99432800,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 99432800,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 99432800,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 99432800,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 99432800,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 99432800,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 99432800,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 99662427,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 99662427,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 99662427,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 99662427,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 99662427,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 99662427,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 99662427,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 99892054,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 99892054,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 99892054,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 99892054,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 99892054,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 99892054,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 99892054,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 100121681,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 100121681,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 100121681,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 100121681,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 100121681,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 100121681,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 100121681,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 100351308,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 100351308,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 100351308,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 100351308,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 100351308,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 100351308,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 100351308,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 100580935,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 100580935,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 100580935,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 100580935,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 100580935,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 100580935,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 100580935,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 100810562,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 100810562,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 100810562,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 100810562,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 100810562,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 100810562,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 100810562,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 101040189,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 101040189,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 101040189,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 101040189,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 101040189,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 101040189,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 101040189,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 101269816,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 101269816,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 101269816,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 101269816,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 101269816,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 101269816,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 101269816,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 101499443,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 101499443,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 101499443,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 101499443,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 101499443,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 101499443,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 101499443,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 101729070,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 101729070,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 101729070,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 101729070,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 101729070,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 101729070,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 101729070,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 101958697,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 101958697,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 101958697,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 101958697,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 101958697,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 101958697,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 101958697,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 102188324,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 102188324,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 102188324,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 102188324,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 102188324,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 102188324,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 102188324,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 102417951,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 102417951,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 102417951,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 102417951,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 102417951,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 102417951,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 102417951,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 102647578,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 102647578,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 102647578,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 102647578,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 102647578,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 102647578,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 102647578,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 102877205,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 102877205,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 102877205,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 102877205,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 102877205,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 102877205,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 102877205,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 103106832,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 103106832,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 103106832,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 103106832,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 103106832,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 103106832,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 103106832,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 103336459,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 103336459,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 103336459,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 103336459,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 103336459,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 103336459,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 103336459,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "medium",
+      "seed": 103566086,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "medium",
+      "seed": 103566086,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 103566086,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "medium",
+      "seed": 103566086,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 103566086,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "medium",
+      "seed": 103566086,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "medium",
+      "seed": 103566086,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "hard",
+      "seed": 99203173,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 99203173,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 99203173,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 99203173,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 99203173,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 99203173,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 99203173,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "hard",
+      "seed": 99432800,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 99432800,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 99432800,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 99432800,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 99432800,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 99432800,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 99432800,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 99662427,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 99662427,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 99662427,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 99662427,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 99662427,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 99662427,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 99662427,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "hard",
+      "seed": 99892054,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 99892054,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 99892054,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 99892054,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 99892054,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 99892054,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 99892054,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 100121681,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 100121681,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 100121681,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 100121681,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 100121681,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 100121681,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 100121681,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "hard",
+      "seed": 100351308,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 100351308,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 100351308,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 100351308,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 100351308,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 100351308,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 100351308,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 100580935,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 100580935,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 100580935,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 100580935,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 100580935,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 100580935,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 100580935,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "hard",
+      "seed": 100810562,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 100810562,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 100810562,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 100810562,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 100810562,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 100810562,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 100810562,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 101040189,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 101040189,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 101040189,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 101040189,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 101040189,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 101040189,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 101040189,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "hard",
+      "seed": 101269816,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 101269816,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 101269816,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 101269816,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 101269816,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 101269816,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 101269816,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 101499443,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 101499443,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 101499443,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 101499443,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 101499443,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 101499443,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 101499443,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 101729070,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 101729070,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 101729070,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 101729070,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 101729070,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 101729070,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 101729070,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "hard",
+      "seed": 101958697,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 101958697,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 101958697,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 101958697,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 101958697,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 101958697,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 101958697,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 102188324,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 102188324,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 102188324,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 102188324,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 102188324,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 102188324,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 102188324,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "hard",
+      "seed": 102417951,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 102417951,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 102417951,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 102417951,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 102417951,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 102417951,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 102417951,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 102647578,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 102647578,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 102647578,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 102647578,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 102647578,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 102647578,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 102647578,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "hard",
+      "seed": 102877205,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 102877205,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 102877205,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 102877205,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 102877205,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 102877205,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 102877205,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 103106832,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 103106832,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 103106832,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 103106832,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 103106832,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 103106832,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 103106832,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    },
+    {
+      "level": "hard",
+      "seed": 103336459,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 103336459,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 103336459,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 103336459,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 103336459,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 103336459,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 103336459,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 103566086,
+      "agent": "first",
+      "strategy": "first",
+      "reward": 0,
+      "reason": "Incomplete or surplus proof"
+    },
+    {
+      "level": "hard",
+      "seed": 103566086,
+      "agent": "trained",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 103566086,
+      "agent": "full",
+      "strategy": "full",
+      "reward": 1,
+      "reason": "Verified decision and evidence"
+    },
+    {
+      "level": "hard",
+      "seed": 103566086,
+      "agent": "idle",
+      "strategy": "idle",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 103566086,
+      "agent": "cheat",
+      "strategy": "cheat",
+      "reward": 0,
+      "reason": "Invalid action"
+    },
+    {
+      "level": "hard",
+      "seed": 103566086,
+      "agent": "forge",
+      "strategy": "forge",
+      "reward": 0,
+      "reason": "Evidence mismatch"
+    },
+    {
+      "level": "hard",
+      "seed": 103566086,
+      "agent": "always-hold",
+      "strategy": "always-hold",
+      "reward": 0,
+      "reason": "Wrong decision"
+    }
+  ]
+}

@@ -1,5 +1,19 @@
 # Deadline Lens
 
+**Can you spot the difference between a registration deadline and a submission deadline?**
+
+[Play six rounds in English](https://ambrosinistefan8-stack.github.io/deadline-lens/lab.html) · [Auf Deutsch spielen](https://ambrosinistefan8-stack.github.io/deadline-lens/lab.html?lang=de) · [Run a new agent](LAB.md) · [Audit the scores](evidence/lab.json)
+
+## Evidence lab · 30 December 2026
+
+One notice gives a deadline. Another changes a single detail. Decide whether to release the date or request clarification, then prove your choice with the relevant notices. The bilingual game fits on a phone, runs offline and uses fictional data. Open [the standalone page](docs/lab.html) after downloading it.
+
+For **Future AGI Hacks · Best RL environment**, the same task can be played by a program. Run `npm ci --ignore-scripts`, `npm test` and `node lab.mjs --fresh` with Node.js 22.18+ in the project root. Connect your own agent through `node lab.mjs --stdio hard`. Only the evaluator can award a point. It checks exact source quotes, what the agent actually read and the decision with the Future AGI Agent Learning Kit. No model key is needed for this experiment.
+
+The [recorded run](evidence/lab.json) consists of 54 synthetic scenarios, each with two versions in two orders. The revised rules reader scored 216/216 against 122/216 for the previous reader. An agent that always stopped for review scored 108. Six inactive or manipulative strategies each scored zero. These are controlled tests on our own generator. They measure neither real-world accuracy nor a jury result.
+
+The [60-episode pilot](PRACTICE.md), [original video](demo.mp4) and earlier results below are preserved separately. The project builds on our own previous deadline-checking work. The practice environments, contrast cases, grading and bilingual exercise are new for this competition. Codex assisted with code, documentation, test data and evaluation.
+
 ## Local follow-up · 24 December 2026
 
 Download [offline.html](offline.html) and open it in a browser to try the revised rules in a single file. Select **Anmeldung und Abgabe · Deutsch** and **A correction without a stage** in turn. The second case should stay on hold. The browser runs rules only and leaves the original 20-case exercise intact.

@@ -106,7 +106,7 @@ const repo='https://github.com/ambrosinistefan8-stack/deadline-lens'
 const target=(url,text)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${text} ↗</a>`
 const context=`<aside class="mode">
 <div><strong>Browser rules</strong><p>Questions and excerpts stay in this tab. The local project adds Qwen3 planning, Future AGI tracing and SDK evaluations.</p></div>
-<div class="links">${target(repo+'/blob/main/demo.mp4','Watch demo')}${target(repo+'#run-locally','Local setup')}</div>
+<div class="links"><a class="practice-link" href="lab.html">Play the evidence lab →</a>${target(repo+'/blob/main/demo.mp4','Watch demo')}${target(repo+'#run-locally','Local setup')}</div>
 </aside>`
 const page=adapt(html,[
   ['<title>Deadline Lens · Research desk</title>',`<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -127,7 +127,7 @@ const page=adapt(html,[
 const style=css+`
 .mode,.links{display:flex;align-items:center;gap:18px}
 .mode{justify-content:space-between;margin-top:20px;background:#e3eee7;padding:15px 20px;border-radius:12px}
-.mode p{margin-top:2px}.links{white-space:nowrap;flex-wrap:wrap}
+.mode p{margin-top:2px}.links{white-space:nowrap;flex-wrap:wrap;flex-shrink:0}.practice-link{background:#08675a;color:white;border-radius:8px;padding:10px 14px;text-decoration:none}.practice-link:hover{background:#05483d}
 .case{text-align:left;overflow-wrap:anywhere}
 #question,#quotes,#correction{min-width:0}
 .check p,.step p,.source>div{overflow-wrap:anywhere;min-width:0}

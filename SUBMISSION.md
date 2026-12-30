@@ -1,5 +1,9 @@
 # Deadline Lens
 
+## Evidence lab addendum · 30 December 2026
+
+Try the [six-round exercise](https://ambrosinistefan8-stack.github.io/deadline-lens/lab.html), then use the [agent protocol](LAB.md) to evaluate your own reader. The original video below illustrates the earlier date checker. The new three-level simulator evaluates release and review decisions against exact read receipts using Future AGI Agent Learning Kit. Compare both versions of a notice and reverse their order to test whether an agent follows the evidence. [Recorded results and a conflict example](evidence/lab.json).
+
 **Future AGI Hacks · Track 05 · Research and knowledge work**
 
 ## One-line pitch

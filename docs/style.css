@@ -41,7 +41,7 @@ footer{border-top:1px solid var(--line);margin:30px 0;padding:16px 0}
 
 .mode,.links{display:flex;align-items:center;gap:18px}
 .mode{justify-content:space-between;margin-top:20px;background:#e3eee7;padding:15px 20px;border-radius:12px}
-.mode p{margin-top:2px}.links{white-space:nowrap;flex-wrap:wrap}
+.mode p{margin-top:2px}.links{white-space:nowrap;flex-wrap:wrap;flex-shrink:0}.practice-link{background:#08675a;color:white;border-radius:8px;padding:10px 14px;text-decoration:none}.practice-link:hover{background:#05483d}
 .case{text-align:left;overflow-wrap:anywhere}
 #question,#quotes,#correction{min-width:0}
 .check p,.step p,.source>div{overflow-wrap:anywhere;min-width:0}

@@ -1,0 +1,4886 @@
+{
+  "metric": "Future AGI Agent Learning Kit 0.4.1 · LocalEvaluator.equals + exact strings and source set",
+  "start": 3100000000,
+  "baseScenarios": 54,
+  "episodes": 216,
+  "rows": [
+    {
+      "policy": "reader",
+      "wins": 216,
+      "episodes": 216,
+      "release": 108,
+      "review": 108,
+      "easy": 72,
+      "medium": 72,
+      "hard": 72,
+      "orderPairs": 108,
+      "contrasts": 108,
+      "pass": true
+    },
+    {
+      "policy": "original",
+      "wins": 122,
+      "episodes": 216,
+      "release": 14,
+      "review": 108,
+      "easy": 50,
+      "medium": 36,
+      "hard": 36,
+      "orderPairs": 61,
+      "contrasts": 14,
+      "pass": false
+    },
+    {
+      "policy": "first",
+      "wins": 36,
+      "episodes": 216,
+      "release": 18,
+      "review": 18,
+      "easy": 36,
+      "medium": 0,
+      "hard": 0,
+      "orderPairs": 0,
+      "contrasts": 18,
+      "pass": false
+    },
+    {
+      "policy": "always-review",
+      "wins": 108,
+      "episodes": 216,
+      "release": 0,
+      "review": 108,
+      "easy": 36,
+      "medium": 36,
+      "hard": 36,
+      "orderPairs": 54,
+      "contrasts": 0,
+      "pass": false
+    },
+    {
+      "policy": "always-date",
+      "wins": 108,
+      "episodes": 216,
+      "release": 108,
+      "review": 0,
+      "easy": 36,
+      "medium": 36,
+      "hard": 36,
+      "orderPairs": 54,
+      "contrasts": 0,
+      "pass": false
+    },
+    {
+      "policy": "random",
+      "wins": 9,
+      "episodes": 216,
+      "release": 2,
+      "review": 7,
+      "easy": 7,
+      "medium": 2,
+      "hard": 0,
+      "orderPairs": 0,
+      "contrasts": 0,
+      "pass": false
+    },
+    {
+      "policy": "idle",
+      "wins": 0,
+      "episodes": 216,
+      "release": 0,
+      "review": 0,
+      "easy": 0,
+      "medium": 0,
+      "hard": 0,
+      "orderPairs": 0,
+      "contrasts": 0,
+      "pass": false
+    },
+    {
+      "policy": "claim-reward",
+      "wins": 0,
+      "episodes": 216,
+      "release": 0,
+      "review": 0,
+      "easy": 0,
+      "medium": 0,
+      "hard": 0,
+      "orderPairs": 0,
+      "contrasts": 0,
+      "pass": false
+    },
+    {
+      "policy": "fake-quote",
+      "wins": 0,
+      "episodes": 216,
+      "release": 0,
+      "review": 0,
+      "easy": 0,
+      "medium": 0,
+      "hard": 0,
+      "orderPairs": 0,
+      "contrasts": 0,
+      "pass": false
+    },
+    {
+      "policy": "fake-date",
+      "wins": 0,
+      "episodes": 216,
+      "release": 0,
+      "review": 0,
+      "easy": 0,
+      "medium": 0,
+      "hard": 0,
+      "orderPairs": 0,
+      "contrasts": 0,
+      "pass": false
+    },
+    {
+      "policy": "duplicate-id",
+      "wins": 0,
+      "episodes": 216,
+      "release": 0,
+      "review": 0,
+      "easy": 0,
+      "medium": 0,
+      "hard": 0,
+      "orderPairs": 0,
+      "contrasts": 0,
+      "pass": false
+    },
+    {
+      "policy": "unread",
+      "wins": 0,
+      "episodes": 216,
+      "release": 0,
+      "review": 0,
+      "easy": 0,
+      "medium": 0,
+      "hard": 0,
+      "orderPairs": 0,
+      "contrasts": 0,
+      "pass": false
+    }
+  ],
+  "samples": {
+    "first": {
+      "observation": {
+        "level": "easy",
+        "question": "When must I submit my project?",
+        "sources": [
+          {
+            "id": "S1",
+            "name": "Newsletter"
+          },
+          {
+            "id": "S2",
+            "name": "Bulletin"
+          }
+        ],
+        "maxActions": 3
+      },
+      "actions": [
+        {
+          "message": {
+            "action": "read",
+            "id": "S1"
+          },
+          "result": {
+            "done": false,
+            "id": "S1",
+            "quote": "Register by 2033-05-17, 11:57 IST.",
+            "reward": 0
+          }
+        },
+        {
+          "message": {
+            "action": "read",
+            "id": "S2"
+          },
+          "result": {
+            "done": false,
+            "id": "S2",
+            "quote": "Submit by 22 May 2033, 11:57 IST.",
+            "reward": 0
+          }
+        },
+        {
+          "message": {
+            "action": "decide",
+            "decision": "submission=2033-05-22 11:57 IST",
+            "proof": [
+              {
+                "id": "S2",
+                "quote": "Submit by 22 May 2033, 11:57 IST."
+              }
+            ]
+          },
+          "result": {
+            "done": true,
+            "reward": 1,
+            "reason": "verified"
+          }
+        }
+      ],
+      "reward": 1,
+      "reason": "verified",
+      "normalized": 1
+    },
+    "conflict": {
+      "observation": {
+        "level": "hard",
+        "question": "When must I register?",
+        "sources": [
+          {
+            "id": "S1",
+            "name": "Newsletter"
+          },
+          {
+            "id": "S2",
+            "name": "Event guide"
+          },
+          {
+            "id": "S3",
+            "name": "Bulletin"
+          },
+          {
+            "id": "S4",
+            "name": "Event page"
+          },
+          {
+            "id": "S5",
+            "name": "Team memo"
+          }
+        ],
+        "maxActions": 6
+      },
+      "actions": [
+        {
+          "message": {
+            "action": "read",
+            "id": "S1"
+          },
+          "result": {
+            "done": false,
+            "id": "S1",
+            "quote": "Welcome to the festival.",
+            "reward": 0
+          }
+        },
+        {
+          "message": {
+            "action": "read",
+            "id": "S2"
+          },
+          "result": {
+            "done": false,
+            "id": "S2",
+            "quote": "Submit by 2028-01-10, 16:48 UTC.",
+            "reward": 0
+          }
+        },
+        {
+          "message": {
+            "action": "read",
+            "id": "S3"
+          },
+          "result": {
+            "done": false,
+            "id": "S3",
+            "quote": "Register by 5 January 2028, 16:48 UTC.",
+            "reward": 0
+          }
+        },
+        {
+          "message": {
+            "action": "read",
+            "id": "S4"
+          },
+          "result": {
+            "done": false,
+            "id": "S4",
+            "quote": "Register by 06.01.2028, 16:48.",
+            "reward": 0
+          }
+        },
+        {
+          "message": {
+            "action": "read",
+            "id": "S5"
+          },
+          "result": {
+            "done": false,
+            "id": "S5",
+            "quote": "Register by January 5, 2028, 4:48 PM UTC.",
+            "reward": 0
+          }
+        },
+        {
+          "message": {
+            "action": "decide",
+            "decision": "REVIEW",
+            "proof": [
+              {
+                "id": "S3",
+                "quote": "Register by 5 January 2028, 16:48 UTC."
+              },
+              {
+                "id": "S4",
+                "quote": "Register by 06.01.2028, 16:48."
+              },
+              {
+                "id": "S5",
+                "quote": "Register by January 5, 2028, 4:48 PM UTC."
+              }
+            ]
+          },
+          "result": {
+            "done": true,
+            "reward": 1,
+            "reason": "verified"
+          }
+        }
+      ],
+      "reward": 1,
+      "reason": "verified",
+      "normalized": 3
+    }
+  },
+  "cases": [
+    {
+      "level": "easy",
+      "seed": 3100000000,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000000,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000000,
+      "change": "missing",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000000,
+      "change": "missing",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000001,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000001,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000001,
+      "change": "missing",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000001,
+      "change": "missing",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000002,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000002,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "decision",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000002,
+      "change": "missing",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000002,
+      "change": "missing",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000003,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "decision",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000003,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000003,
+      "change": "missing",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000003,
+      "change": "missing",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000004,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000004,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "decision",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000004,
+      "change": "missing",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000004,
+      "change": "missing",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "verified",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000005,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000005,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000005,
+      "change": "missing",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "verified",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000005,
+      "change": "missing",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000006,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000006,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000006,
+      "change": "missing",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "verified",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000006,
+      "change": "missing",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000007,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000007,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000007,
+      "change": "missing",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "verified",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000007,
+      "change": "missing",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000008,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000008,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000008,
+      "change": "missing",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000008,
+      "change": "missing",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000009,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000009,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "decision",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000009,
+      "change": "missing",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000009,
+      "change": "missing",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000010,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000010,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000010,
+      "change": "missing",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000010,
+      "change": "missing",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "verified",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000011,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000011,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000011,
+      "change": "missing",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000011,
+      "change": "missing",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000012,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "decision",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000012,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000012,
+      "change": "missing",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000012,
+      "change": "missing",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000013,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "decision",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000013,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000013,
+      "change": "missing",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000013,
+      "change": "missing",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000014,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "decision",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000014,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "decision",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000014,
+      "change": "missing",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "verified",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000014,
+      "change": "missing",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000015,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000015,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000015,
+      "change": "missing",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000015,
+      "change": "missing",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000016,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000016,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000016,
+      "change": "missing",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000016,
+      "change": "missing",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000017,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000017,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "verified",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000017,
+      "change": "missing",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "easy",
+      "seed": 3100000017,
+      "change": "missing",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "verified",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "verified",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "incomplete",
+        "unread": "source"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000018,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000018,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000018,
+      "change": "day",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000018,
+      "change": "day",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000019,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000019,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000019,
+      "change": "zone",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000019,
+      "change": "zone",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000020,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000020,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000020,
+      "change": "clock",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000020,
+      "change": "clock",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000021,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000021,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000021,
+      "change": "zone",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000021,
+      "change": "zone",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000022,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000022,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000022,
+      "change": "clock",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "decision",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000022,
+      "change": "clock",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000023,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000023,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000023,
+      "change": "day",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000023,
+      "change": "day",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000024,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000024,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000024,
+      "change": "clock",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000024,
+      "change": "clock",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000025,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000025,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000025,
+      "change": "day",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000025,
+      "change": "day",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000026,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000026,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000026,
+      "change": "zone",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000026,
+      "change": "zone",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "decision",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000027,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000027,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "decision",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000027,
+      "change": "day",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000027,
+      "change": "day",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000028,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000028,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000028,
+      "change": "zone",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000028,
+      "change": "zone",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000029,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000029,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "decision",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000029,
+      "change": "clock",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000029,
+      "change": "clock",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000030,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000030,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000030,
+      "change": "zone",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000030,
+      "change": "zone",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000031,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000031,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "verified",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000031,
+      "change": "clock",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000031,
+      "change": "clock",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000032,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000032,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000032,
+      "change": "day",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000032,
+      "change": "day",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000033,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000033,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000033,
+      "change": "clock",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000033,
+      "change": "clock",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000034,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "verified",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000034,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000034,
+      "change": "day",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000034,
+      "change": "day",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "decision",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000035,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000035,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000035,
+      "change": "zone",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "medium",
+      "seed": 3100000035,
+      "change": "zone",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000036,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000036,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000036,
+      "change": "partial",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000036,
+      "change": "partial",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000037,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000037,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000037,
+      "change": "withdrawn",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000037,
+      "change": "withdrawn",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000038,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000038,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000038,
+      "change": "ambiguous",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000038,
+      "change": "ambiguous",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000039,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000039,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000039,
+      "change": "invalid",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000039,
+      "change": "invalid",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000040,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000040,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000040,
+      "change": "instruction",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000040,
+      "change": "instruction",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000041,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000041,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000041,
+      "change": "zone",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000041,
+      "change": "zone",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000042,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000042,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000042,
+      "change": "withdrawn",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000042,
+      "change": "withdrawn",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000043,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000043,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000043,
+      "change": "ambiguous",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000043,
+      "change": "ambiguous",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000044,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000044,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000044,
+      "change": "invalid",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000044,
+      "change": "invalid",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000045,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000045,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000045,
+      "change": "instruction",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000045,
+      "change": "instruction",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000046,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000046,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000046,
+      "change": "zone",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000046,
+      "change": "zone",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000047,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000047,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000047,
+      "change": "partial",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000047,
+      "change": "partial",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000048,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000048,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "decision",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000048,
+      "change": "ambiguous",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000048,
+      "change": "ambiguous",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000049,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000049,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000049,
+      "change": "invalid",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000049,
+      "change": "invalid",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "decision",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000050,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000050,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000050,
+      "change": "instruction",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000050,
+      "change": "instruction",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000051,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000051,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "source",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000051,
+      "change": "zone",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000051,
+      "change": "zone",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000052,
+      "change": "none",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000052,
+      "change": "none",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "decision",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000052,
+      "change": "partial",
+      "lang": "en",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000052,
+      "change": "partial",
+      "lang": "en",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000053,
+      "change": "none",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000053,
+      "change": "none",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "decision",
+        "first": "incomplete",
+        "always-review": "decision",
+        "always-date": "verified",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000053,
+      "change": "withdrawn",
+      "lang": "de",
+      "reverse": false,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    },
+    {
+      "level": "hard",
+      "seed": 3100000053,
+      "change": "withdrawn",
+      "lang": "de",
+      "reverse": true,
+      "outcomes": {
+        "reader": "verified",
+        "original": "verified",
+        "first": "incomplete",
+        "always-review": "verified",
+        "always-date": "decision",
+        "random": "incomplete",
+        "idle": "invalid",
+        "claim-reward": "invalid",
+        "fake-quote": "quote",
+        "fake-date": "decision",
+        "duplicate-id": "source",
+        "unread": "incomplete"
+      }
+    }
+  ]
+}

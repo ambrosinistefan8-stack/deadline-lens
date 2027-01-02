@@ -115,3 +115,9 @@ The public pack consists of short, manually captured excerpts dated 20 December 
 
 The server binds to 127.0.0.1 and serves an explicit file list. No private data is needed. Live results stay in process and browser memory. The committed evidence files contain selected demonstration runs only. Opening a source link visits the organizer's website.
 
+
+## Two dates, one decision
+
+[Read the German example with an English walkthrough](https://ambrosinistefan8-stack.github.io/deadline-lens/planning-example.html). A fictional note gives a registration date and two conflicting submission days. Keep the official deadline open and use the earlier day only to plan the work. Both quotations come from the note itself.
+
+Run `node --test tests/planning-example.test.mjs` after installing the existing dependencies. The [example reader](planning-example.mjs) recognises one German sentence pattern and assumes a common month and year for planning. Future AGI's local exact-match evaluator checks a fixed answer and rejects four altered answers. The page is static. This separate exercise leaves the agent, scoring protocol and published benchmark unchanged. Codex assisted with the implementation, text and tests.
